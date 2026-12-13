@@ -10,7 +10,12 @@ Night Shift only warms the screen. Rig for Red removes blue and green completely
 
 ## Download
 
-Get **RigForRed-x.y.zip** from the [Releases](../../releases/latest) page, unzip it, and drag **Rig for Red** into your Applications folder. The app is signed and notarized by Apple, so it opens without warnings.
+From the [Releases](../../releases/latest) page, get either:
+
+- **RigForRed-x.y.pkg**: double-click it and follow the installer. It puts Rig for Red in your Applications folder.
+- **RigForRed-x.y.zip**: unzip it and drag **Rig for Red** into your Applications folder yourself.
+
+Then open Rig for Red from Applications. Both downloads are signed and notarized by Apple, so they open without warnings.
 
 Requires macOS 13 Ventura or later. Runs natively on Apple silicon and Intel.
 
@@ -40,7 +45,7 @@ Needs the Xcode command line tools (`xcode-select --install`).
 
 That builds a universal app into `build/`, signs it with your certificate (or ad-hoc if you have none), copies it to `~/Applications` and launches it.
 
-`./release.sh` builds, notarizes and zips a release. It needs a Developer ID Application certificate and a notarytool keychain profile named `notary` (or set `NOTARY_PROFILE`).
+`./release.sh` builds, notarizes and packages a release as a .zip and a .pkg in `build/`. It needs a Developer ID Application certificate and a notarytool keychain profile named `notary` (or set `NOTARY_PROFILE`). The .pkg also needs a Developer ID Installer certificate; without one it is skipped.
 
 ## License
 

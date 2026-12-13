@@ -18,3 +18,22 @@ spctl --assess --type execute --verbose "$APP"
 rm -f build/notarize.zip "$ZIP"
 ditto -c -k --keepParent "$APP" "$ZIP"
 echo "Release zip: $ZIP"
+
+# Installer package: puts the stapled app in /Applications. Needs a Developer ID Installer certificate.
+INSTALLER_ID="${RIGFORRED_INSTALLER_IDENTITY:-$(security find-identity -v | awk '/Developer ID Installer/ {print $2; exit}')}"
+if [[ -z "$INSTALLER_ID" ]]; then echo "No Developer ID Installer certificate: skipping .pkg"; exit 0; fi
+PKG="build/RigForRed-$VERSION.pkg"
+rm -rf build/pkgroot build/component.plist build/component.pkg "$PKG"
+mkdir -p build/pkgroot && ditto "$APP" "build/pkgroot/Rig for Red.app"
+pkgbuild --analyze --root build/pkgroot build/component.plist
+# Always install to /Applications, even if another copy of the app exists elsewhere on the Mac.
+/usr/libexec/PlistBuddy -c 'Delete :0:BundleIsRelocatable' build/component.plist 2>/dev/null || true
+/usr/libexec/PlistBuddy -c 'Add :0:BundleIsRelocatable bool false' build/component.plist
+pkgbuild --root build/pkgroot --component-plist build/component.plist --identifier ca.feelsgoodmedia.rigforred.pkg \
+  --version "$VERSION" --install-location /Applications build/component.pkg
+productbuild --package build/component.pkg --sign "$INSTALLER_ID" --timestamp "$PKG"
+xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
+xcrun stapler staple "$PKG"
+spctl --assess --type install --verbose "$PKG"
+rm -rf build/pkgroot build/component.plist build/component.pkg
+echo "Release pkg: $PKG"
