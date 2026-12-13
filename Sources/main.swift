@@ -111,6 +111,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .foregroundColor: NSColor.labelColor])
         credits.append(NSAttributedString(string: "cisu.co", attributes: [
             .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .link: Self.cisuURL]))
+        credits.append(NSAttributedString(string: " · ", attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .foregroundColor: NSColor.secondaryLabelColor]))
+        credits.append(NSAttributedString(string: "hello@cisu.co", attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .link: URL(string: "mailto:hello@cisu.co")!]))
         let center = NSMutableParagraphStyle(); center.alignment = .center
         credits.addAttribute(.paragraphStyle, value: center, range: NSRange(location: 0, length: credits.length))
         NSApp.activate(ignoringOtherApps: true) // menu bar apps don't come forward on their own

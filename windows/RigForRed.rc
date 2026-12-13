@@ -1,0 +1,34 @@
+#include <windows.h>
+#include "resource.h"
+#include "version.h"
+
+IDI_APP ICON "assets/app.ico"
+IDI_TRAY_ON ICON "assets/tray-on.ico"
+IDI_TRAY_OFF ICON "assets/tray-off.ico"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "RigForRed.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION RFR_VERSION_NUM
+PRODUCTVERSION RFR_VERSION_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "CISU Audio Inc."
+      VALUE "FileDescription", "Rig for Red"
+      VALUE "FileVersion", RFR_VERSION
+      VALUE "InternalName", "RigForRed"
+      VALUE "LegalCopyright", "\251 2026 CISU Audio Inc. MIT License."
+      VALUE "OriginalFilename", "RigForRed.exe"
+      VALUE "ProductName", "Rig for Red"
+      VALUE "ProductVersion", RFR_VERSION
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
