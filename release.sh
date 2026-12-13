@@ -29,11 +29,18 @@ pkgbuild --analyze --root build/pkgroot build/component.plist
 # Always install to /Applications, even if another copy of the app exists elsewhere on the Mac.
 /usr/libexec/PlistBuddy -c 'Delete :0:BundleIsRelocatable' build/component.plist 2>/dev/null || true
 /usr/libexec/PlistBuddy -c 'Add :0:BundleIsRelocatable bool false' build/component.plist
-pkgbuild --root build/pkgroot --component-plist build/component.plist --identifier ca.feelsgoodmedia.rigforred.pkg \
+pkgbuild --root build/pkgroot --component-plist build/component.plist --identifier co.cisu.rigforred.pkg \
   --version "$VERSION" --install-location /Applications build/component.pkg
-productbuild --package build/component.pkg --sign "$INSTALLER_ID" --timestamp "$PKG"
+# Distribution with the CISU welcome page (installer/welcome.html) shown before Install.
+productbuild --synthesize --package build/component.pkg build/distribution.xml
+sed -i '' 's|<installer-gui-script minSpecVersion="[0-9]*">|&\
+    <title>Rig for Red</title>\
+    <welcome file="welcome.html" mime-type="text/html"/>|' build/distribution.xml
+grep -q '<welcome file="welcome.html"' build/distribution.xml || { echo "Couldn't add the welcome page"; exit 1; }
+productbuild --distribution build/distribution.xml --resources installer --package-path build \
+  --sign "$INSTALLER_ID" --timestamp "$PKG"
 xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
 xcrun stapler staple "$PKG"
 spctl --assess --type install --verbose "$PKG"
-rm -rf build/pkgroot build/component.plist build/component.pkg
+rm -rf build/pkgroot build/component.plist build/component.pkg build/distribution.xml
 echo "Release pkg: $PKG"

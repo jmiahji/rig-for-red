@@ -50,3 +50,7 @@ That builds a universal app into `build/`, signs it with your certificate (or ad
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Rig for Red is part of [CISU](https://cisu.co), a line of audio plugins and Mac utilities.

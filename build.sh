@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 APP="build/Rig for Red.app"
-BUNDLE_ID=ca.feelsgoodmedia.rigforred
+BUNDLE_ID=co.cisu.rigforred
 rm -rf "$APP" build/obj
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/obj
 cp Resources/Info.plist "$APP/Contents/Info.plist"

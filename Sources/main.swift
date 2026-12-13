@@ -50,11 +50,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let hint = NSMenuItem(title: "Shortcut: ⌃⌥⌘R", action: nil, keyEquivalent: "")
         hint.isEnabled = false
-        for item in [toggleItem, loginItem] { item.target = self }
+        let aboutItem = NSMenuItem(title: "About Rig for Red", action: #selector(showAbout), keyEquivalent: "")
+        let cisuItem = NSMenuItem(title: "More from CISU…", action: #selector(openCISU), keyEquivalent: "")
+        for item in [toggleItem, loginItem, aboutItem, cisuItem] { item.target = self }
         menu.addItem(toggleItem)
         menu.addItem(hint)
         menu.addItem(.separator())
         menu.addItem(loginItem)
+        menu.addItem(.separator())
+        menu.addItem(aboutItem)
+        menu.addItem(cisuItem)
+        menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Rig for Red", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 
         registerHotKey()
@@ -96,6 +102,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.informativeText = error.localizedDescription; alert.runModal()
         }
     }
+
+    static let cisuURL = URL(string: "https://cisu.co")!
+
+    @objc func showAbout() {
+        let credits = NSMutableAttributedString(string: "Made by CISU\n", attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .foregroundColor: NSColor.labelColor])
+        credits.append(NSAttributedString(string: "cisu.co", attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .link: Self.cisuURL]))
+        let center = NSMutableParagraphStyle(); center.alignment = .center
+        credits.addAttribute(.paragraphStyle, value: center, range: NSRange(location: 0, length: credits.length))
+        NSApp.activate(ignoringOtherApps: true) // menu bar apps don't come forward on their own
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+    }
+
+    @objc func openCISU() { NSWorkspace.shared.open(Self.cisuURL) }
 
     func refresh() {
         let image = NSImage(systemSymbolName: filter.isOn ? "circle.fill" : "circle.lefthalf.filled",
